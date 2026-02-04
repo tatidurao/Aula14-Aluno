@@ -1,0 +1,404 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #0f0f0f;
+  color: #f2f2f2;
+}
+
+h1, h2, h3 {
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+.header{
+  text-align: center;
+  background-color: #111;
+  padding: 1rem 1rem; 
+}
+
+nav a {
+  margin: 0 1rem;
+  color: #0ff;
+  text-decoration: none;
+  font-weight: bold;
+  
+}
+/* ===== HERO / CABEÇALHO ===== */
+.hero {
+  background-image: url('capa.jpeg');
+  background-size: cover;
+  background-position: center;
+  height: 90vh; /* viewport height — ou seja, altura da janela visível do navegador.
+  90vh = 90% de 1000px = 900px
+  “O vh é uma ferramenta que mede a altura da janela do navegador, não do conteúdo.
+  Então se o jogador redimensionar a tela, o elemento mágico se ajusta automaticamente.”*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2rem; /*rem = “root em”, ou seja, relativo ao tamanho da fonte raiz da página.*/
+  border-radius: 10px;
+}
+
+@keyframes piscar {
+  0%, 100% {
+    background-color: #00ffff;
+    color: #111;
+  }
+  50% {
+    background-color: #111;
+    color: #00ffff;
+  }
+}
+
+.btn2 {
+  background-color: #00ffff;
+  color: #111;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: piscar 1s infinite;
+}
+btn {
+  background-color: #00ffff;
+  color: #111;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #04cccc;
+}
+
+/* ===== SEÇÃO SOBRE ===== */
+#sobre {
+  padding: 3rem 1rem;
+  
+  background-color: #111;
+}
+.titulosobre{
+text-align: center;
+}
+
+.conteudo-sobre {
+  background-color: #f8f4ec; /* bege claro */
+  color: #222; /* texto escuro pra contraste */
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.conteudo-sobre img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+
+}
+
+.texto-sobre p {
+  line-height: 1.6;
+  text-align: justify;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.texto-sobre strong {
+  color: #004d4d; /* leve toque tecnológico */
+  font-weight: 600;
+}
+
+.titulosobre {
+  text-align: center;
+  color: #aefcfc;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+  margin-top: 3rem;
+}
+
+/* ===== GALERIA ===== */
+#projetos {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap; /*o Flexbox tenta espremer todos os itens numa só linha*/
+  justify-content: center; /*Se não couberem na linha, podem quebrar pra próxima.*/
+  gap: 2rem;
+}
+/*Quando o bloco pode “viver sozinho” (ex: ser publicado ou compartilhado separadamente)*/
+.card {
+  background: #1a1a1a;
+  border-radius: 15px;
+  width: 300px;
+  display: flex;
+  flex-direction: column; /* organiza o conteúdo verticalmente */
+  justify-content: space-between; /* empurra o botão pra baixo */
+  padding: 1rem;
+  text-align: left;
+  transition: transform 0.3s, background 0.3s;
+  box-sizing: border-box;
+  min-height: 420px; /* altura mínima padrão */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #222;
+}
+
+/* As imagens terão altura fixa e se ajustam sem distorcer */
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  color: #0ff;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  flex-grow: 1; /* garante que o texto ocupa o espaço disponível */
+}
+
+/* O botão fica fixo no fim do card */
+.card .btn {
+  align-self: center;
+  width: 80%;
+  text-align: center;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1024px) {
+  .galeria {
+    gap: 1.5rem;
+  }
+
+  .card {
+    width: 260px;
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .galeria {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 350px;
+  }
+
+  .conteudo-sobre {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .conteudo-sobre img {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+
+/*Jogos favoritos*/
+#jogos-favoritos{
+  padding: 3rem 1rem;
+  text-align: center;
+  background-color: #090909;
+}
+
+/*DICAS HACKS*/
+#dicas-hacks{
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+
+
+/* ===== FORMULÁRIO ===== */
+#inscricao {
+ 
+  background-color: #d6d6d6;
+  padding: 3rem 1rem;
+  text-align: center;
+  
+}
+#inscricao h2 {
+  color: #000;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+input, button {
+  padding: 0.8rem;
+  border: none;
+  border-color: #000;
+  border-radius: 5px;
+  width: 80%;
+  max-width: 300px;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+  background-color: #111;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Botão flutuante */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #00ffff;
+  color: #111;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+  /* 
+    Define a ordem de empilhamento do elemento.
+    Quanto maior o número, mais "acima" ele fica em relação aos outros.
+    Aqui, 1001 garante que o elemento apareça na frente da maioria dos outros.
+    */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+
+/* ===== CHATBOT ===== */
+#chatbot {
+  position: fixed;          /* Fixa o elemento na tela, mesmo ao rolar a página */
+  bottom: 90px;             /* Distância de 90px da borda inferior da janela */
+  right: 20px;              /* Distância de 20px da borda direita */
+  width: 320px;             /* Largura fixa de 320px */
+  max-height: 400px;        /* Altura máxima de 400px (limita o tamanho vertical) */
+  background: #111;         /* Fundo preto (bem escuro) */
+  color: #f2f2f2;           /* Texto em cinza bem claro */
+  border: 2px solid #00ffff;/* Borda ciano de 2px (neon vibes) */
+  border-radius: 10px;      /* Cantos arredondados */
+  display: flex;            /* Ativa layout flexível */
+  flex-direction: column;   /* Organiza o conteúdo em coluna (de cima pra baixo) */
+  overflow: hidden;         /* Esconde conteúdo que ultrapassar o limite do box */
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); /* Sombra externa ciano suave */
+  z-index: 1000;            /* Mantém o elemento acima de outros na pilha */
+}
+
+#chat-header {
+  background: #00ffff;
+  color: #111;
+  padding: 0.8rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+#chat-body {
+  flex-grow: 1;           /* Faz o elemento expandir para ocupar o espaço livre no contêiner flex */
+  padding: 0.8rem;        /* Espaçamento interno de 0.8rem em todos os lados */
+  overflow-y: auto;       /* Adiciona rolagem vertical se o conteúdo ultrapassar a altura */
+  display: flex;          /* Define o elemento como um contêiner flexível */
+  flex-direction: column; /* Organiza os itens internos em coluna (de cima pra baixo) */
+  gap: 0.5rem;            /* Espaçamento de 0.5rem entre os elementos filhos */
+  font-size: 0.9rem;      /* Define o tamanho da fonte um pouco menor que o padrão */
+}
+
+/* Rolagem suave */
+#chat-body::-webkit-scrollbar {
+  width: 6px; /* Largura da barra de rolagem (apenas navegadores baseados em WebKit/Blink) */
+}
+#chat-body::-webkit-scrollbar-thumb {
+  background-color: #00ffff; /* Cor do "polegar" que o usuário arrasta (ciano/neon) */
+  border-radius: 3px;        /* Arredonda as bordas do polegar da barra de rolagem */
+}
+
+
+.chat-message {
+  padding: 0.5rem 0.8rem;   /* Espaçamento interno: 0.5rem em cima/baixo e 0.8rem nas laterais */
+  border-radius: 10px;      /* Cantos arredondados, deixando o elemento mais suave/“bolha” */
+  max-width: 80%;           /* Largura máxima limitada a 80% do contêiner */
+  word-wrap: break-word;    /* Quebra palavras longas para evitar que ultrapassem os limites do box */
+
+}
+
+.chat-message.user {
+  background-color: #00ffff; /* Fundo ciano para mensagens do usuário */
+  color: #111;               /* Texto escuro para contraste com o fundo claro */
+  align-self: flex-end;      /* Alinha a mensagem à direita (lado do usuário) */
+}
+
+.chat-message.bot {
+  background-color: #1a1a1a; /* Fundo escuro para mensagens do bot */
+  border: 1px solid #00ffff; /* Borda ciano para destacar a mensagem */
+  align-self: flex-start;    /* Alinha a mensagem à esquerda (lado do bot) */
+}
+
+#chat-form {
+  display: flex;             /* Organiza input e botão lado a lado */
+  border-top: 1px solid #00ffff; /* Linha ciano no topo para separar do chat */
+}
+
+#chat-input {
+  flex-grow: 1;              /* Faz o campo de texto ocupar todo o espaço livre */
+  margin-top: 1rem;          /* Espaço acima do input */
+  padding: 0.7rem;           /* Espaçamento interno (aumenta área de digitação) */
+  border: none;              /* Remove borda padrão */
+  background: #222;          /* Fundo cinza escuro */
+  color: #fff;               /* Texto branco */
+}
+
+#chat-form button {
+  background: #00ffff;       /* Fundo ciano */
+  color: #111;               /* Texto escuro */
+  border: none;              /* Sem borda */
+  padding: 0.5rem 1rem;      /* Espaçamento interno (altura/largura) */
+  cursor: pointer;           /* Muda o cursor para “mãozinha” */
+  font-weight: bold;         /* Texto em negrito */
+  margin-bottom: 1rem;       /* Espaço inferior (afasta da borda do chat) */
+}
+
+#chat-form button:hover {
+  background: #04cccc;       /* Tom mais escuro de ciano ao passar o mouse */
+}
+
+/* Chat oculto por padrão */
+.hidden {
+  display: none !important;  /* Esconde completamente o elemento da tela */
+}
+
+
+
